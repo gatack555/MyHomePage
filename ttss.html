@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTSS | サマリ</title>
+<style>
+:root{--ink:#183c36;--muted:#657b74;--green:#137b64;--line:#dfe8e1;--paper:#fff;--bg:#f4f6f1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.65}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #e9a332;outline-offset:4px}header{border-bottom:1px solid var(--line);background:#fff}nav{max-width:1200px;margin:auto;padding:20px 32px;display:flex;align-items:center;gap:14px}.brand{font-weight:850;letter-spacing:-1px}.mark{background:var(--green);color:white;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;transform:rotate(-25deg);}.nav-caption{color:var(--muted);border-left:1px solid var(--line);padding-left:16px}.prototype{margin-left:auto;border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--muted)}main{max-width:1200px;margin:auto;padding:40px 32px 24px}.eyebrow{font-weight:800;letter-spacing:2px;color:var(--green)}h1{margin:7px 0;letter-spacing:.04em}p{margin:0}.intro{color:var(--muted);}.condition{margin:26px 0;display:flex;align-items:center;gap:20px;padding:18px 22px;background:#e9efe5;border:1px solid #dae4d4;border-radius:14px}.condition strong{white-space:nowrap;}.conditions{display:flex;flex-wrap:wrap;gap:8px 22px;}.conditions span:before{content:'✓';color:var(--green);font-weight:800;margin-right:8px}.layout{display:grid;grid-template-columns:1.12fr 1fr;gap:24px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 30px #183c3604}.tabs{display:flex;padding:8px;background:#edf1eb;gap:5px;border-radius:14px;margin-bottom:22px}.tabs button{flex:1;border:0;background:transparent;padding:12px 3px;border-radius:10px;font-weight:700}.tabs button[aria-selected=true]{background:var(--ink);color:white;box-shadow:0 3px 8px #183c3619}.editor{padding:26px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px}h2{margin:0}.sub{color:var(--muted);margin-top:4px}.switch{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}.switch button{border:0;background:transparent;border-radius:7px;padding:6px 13px;font-weight:700}.switch button[aria-pressed=true]{background:#e5f2eb;color:#08684f}.shared{background:#eef2ec;padding:7px 12px;border-radius:8px;color:var(--muted)}.ability{padding:22px 0;border-bottom:1px solid var(--line)}.ability:last-child{border-bottom:0;padding-bottom:5px}.ability-top{display:flex;justify-content:space-between;align-items:center}.ability-name{font-weight:700}.number{color:var(--muted)}.number b{color:var(--green);margin-right:4px}.ratings{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:15px}.ratings button{height:46px;border:1px solid var(--line);background:#fff;border-radius:9px;font-weight:700}.ratings button:hover{background:#edf6f0;border-color:#81b9a5}.ratings button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green);box-shadow:0 4px 8px #137b641f}.scale{display:flex;justify-content:space-between;color:var(--muted);margin-top:7px}.hint{color:var(--muted);margin-top:16px;display:flex;gap:8px}.chart-card{padding:26px}.live{display:flex;align-items:center;gap:6px;color:var(--green);letter-spacing:1px}.live:before{content:'';height:6px;width:6px;background:var(--green);border-radius:50%}.chart-wrap{margin:8px auto 0;max-width:430px}svg{display:block;width:100%;height:auto;overflow:visible}.legend{display:flex;justify-content:center;gap:22px;}.legend span:before{content:'';display:inline-block;width:18px;height:0;border-top:3px solid #344b5a;vertical-align:middle;margin-right:7px}.legend span:last-child:before{border-top-style:dashed}.chart-note{text-align:center;color:var(--muted);margin-top:12px}.summary{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:19px;margin-top:21px}.summary small{display:block;color:var(--muted);}.summary .unit{font-weight:400;color:var(--muted)}.progress{height:5px;background:#eaf0e9;border-radius:4px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .2s}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:24px;color:var(--muted);}.reset{border:0;border-bottom:1px solid #b7c5bb;background:transparent;padding:4px 0;}.notice{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}[hidden]{display:none!important}@media(max-width:760px){nav{padding:16px 20px}.prototype{display:none}main{padding:27px 18px 24px}.condition{display:block;padding:16px;margin:22px 0}.conditions{display:grid;gap:5px;margin-top:8px}.layout{grid-template-columns:1fr;gap:18px}.editor,.chart-card{padding:20px}.foot{align-items:flex-start}.ratings button{height:48px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.app-nav{max-width:none;padding:18px 30px}.shell{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:calc(100vh - 80px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:30px 16px;display:flex;flex-direction:column;gap:8px}.sidebar .nav-label{color:var(--muted);letter-spacing:1.5px;margin:8px 14px 10px}.sidebar button{border:0;background:transparent;text-align:left;padding:13px 15px;border-radius:10px;font-weight:650;}.sidebar button[aria-current=page]{background:#e6f1e9;color:#0e755e}.sidebar button span{display:inline-block;width:29px;opacity:.65}.sidebar .side-note{margin-top:auto;padding:35px 14px 0;color:var(--muted);}.page{width:100%;max-width:1320px;padding:32px}.page-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:23px}.pill{display:inline-block;border-radius:30px;padding:5px 11px;background:#e9efe5;color:#43644f}.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.overview-card{padding:23px}.wide{grid-column:1/-1}.overview-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.link-button{border:0;background:transparent;color:var(--green);padding:8px 0;font-weight:700}.mini-kicker{color:var(--muted);letter-spacing:1.6px;margin-bottom:4px}.map-chart{max-width:340px;margin:4px auto}.card-desc{color:var(--muted);margin:8px 0 18px}.overview-footer{margin-top:17px;border-top:1px solid var(--line);padding-top:13px;display:flex;justify-content:space-between;color:var(--muted)}.tech-matrix{width:100%;border-collapse:separate;border-spacing:5px 8px;table-layout:fixed;}.tech-matrix th{text-align:left;font-weight:500;color:var(--muted);width:100px}.tech-matrix thead th:not(:first-child){width:auto;text-align:center;}.tech-matrix td{text-align:center}.heat{border:0;border-radius:5px;width:100%;height:32px;font-weight:750;display:grid;place-items:center;color:#fff}.heat[data-level="0"]{background:#edf0ec;color:#89938c}.heat[data-level="1"],.level-1{background:#b74d52}.heat[data-level="2"],.level-2{background:#bb7435}.heat[data-level="3"],.level-3{background:#8a8127}.heat[data-level="4"],.level-4{background:#548141}.heat[data-level="5"],.level-5{background:#137b64}.condition-key{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--muted);margin-top:16px}.condition-key i{display:inline-block;border-radius:4px;width:18px;height:9px;margin-right:3px}.condition-key span{display:flex;align-items:center}.metric{color:var(--muted);margin-top:10px}.pattern-row{padding:16px 0;border-top:1px solid var(--line);display:flex;gap:15px;align-items:center}.pattern-tag{padding:5px 8px;background:#eef2ec;border-radius:6px;white-space:nowrap}.pattern-title{font-weight:650}.pattern-seq{color:var(--muted);margin-top:3px}.quote{background:#f4f6f1;border-left:3px solid #a9c5ae;border-radius:3px 12px 12px 3px;padding:19px;white-space:pre-wrap;overflow-wrap:anywhere}.demo-note{color:#7e714d;margin-top:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.form-field{display:grid;gap:8px;margin:18px 0;font-weight:650}.form-field input,.form-field textarea,.form-field select{width:100%;border:1px solid #ccd9cf;border-radius:9px;padding:12px;font:inherit;color:var(--ink);background:#fff}.form-field textarea{min-height:110px;resize:vertical}.primary{border:0;border-radius:9px;background:var(--green);color:#fff;padding:11px 20px;font-weight:700}.secondary{border:1px solid var(--line);border-radius:9px;background:white;padding:11px 20px}.steps{display:flex;gap:10px;margin:22px 0}.step{flex:1;border:1px solid var(--line);border-radius:12px;background:#f7f9f4;padding:16px;overflow-wrap:anywhere}.step small{color:var(--muted);display:block}.detail-panel{padding:26px}.page-status{color:var(--green);min-height:24px;margin-top:14px}.basic-back{margin-bottom:18px}.tech-control{display:flex;gap:16px;align-items:end;flex-wrap:wrap}.tech-control .form-field{min-width:130px;margin:16px 0}.selection-name{font-weight:700;margin:18px 0 4px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e9a332;outline-offset:2px}@media(min-width:1500px){.dashboard-grid{grid-template-columns:1.08fr 1fr}.map-chart{max-width:380px}}@media(max-width:1080px){.shell{grid-template-columns:165px minmax(0,1fr)}.page{padding:24px}.dashboard-grid{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.wide{grid-column:auto}.map-chart{max-width:380px}}@media(max-width:700px){.shell{display:block}.sidebar{position:sticky;top:0;z-index:5;flex-direction:row;padding:7px 10px;gap:4px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.sidebar .nav-label,.sidebar .side-note,.sidebar button span{display:none}.sidebar button{white-space:nowrap;padding:10px 11px;}.page{padding:22px 16px}.page-head{align-items:flex-start}.page-head .pill{display:none}.overview-card,.detail-panel{padding:18px}.form-grid{grid-template-columns:1fr}.steps{flex-direction:column}.app-nav{padding:14px 18px}.tech-matrix{border-spacing:3px 7px}.tech-matrix th{width:80px;}.heat{height:34px}.pattern-row{gap:10px}}
+
+.serve-map{background:#191919;border:1px solid #343434;border-radius:18px;color:#f5f5f5;padding:20px;overflow:hidden}.serve-map h2{color:#fff;margin:0}.serve-map .serve-sub{color:#b0b0b0;margin:1px 0 14px}.serve-map .serve-count{background:#303030;border-radius:20px;padding:2px 9px;white-space:nowrap}.serve-legend{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 14px}.serve-legend span{text-align:center;color:#bdbdbd;}.serve-legend i{display:block;height:14px;border-radius:2px;margin-bottom:4px}.serve-section+.serve-section{border-top:1px solid #343434;margin-top:20px;padding-top:20px}.serve-section h3{margin:0 0 7px}.serve-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px 7px}.serve-table th{color:#aaa;font-weight:400;text-align:center;line-height:1.4;overflow-wrap:anywhere}.serve-table th:first-child{width:68px;text-align:left}.serve-table tbody th{color:#ddd}.serve-table td{padding:0}.serve-map .heat{height:46px;border-radius:2px;color:#15231b;font-weight:600}.serve-map .heat[data-level="0"]{background:#282828;color:#aaa}.serve-map .heat[data-level="1"],.serve-legend [data-level="1"]{background:#df4e52}.serve-map .heat[data-level="2"],.serve-legend [data-level="2"]{background:#ed9447}.serve-map .heat[data-level="3"],.serve-legend [data-level="3"]{background:#ebcb48}.serve-map .heat[data-level="4"],.serve-legend [data-level="4"]{background:#95c966}.serve-map .heat[data-level="5"],.serve-legend [data-level="5"]{background:#30a67c}.serve-map .heat:hover{filter:brightness(1.12);box-shadow:inset 0 0 0 2px #fff}.serve-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#aaa;margin-top:12px}.serve-reset{border:1px solid #454545;border-radius:20px;background:transparent;color:#bbb;padding:4px 13px;}.serve-map .overview-top{align-items:center}.serve-scroll{overflow-x:auto}.serve-table{min-width:0}#overview-tech .serve-map{padding:14px}#overview-tech .serve-map .heat{height:34px}#overview-tech .serve-section+.serve-section{margin-top:12px;padding-top:12px}#overview-tech .serve-table{min-width:0}#overview-tech .serve-table th:first-child{width:48px}@media(max-width:700px){.serve-map{padding:14px}.serve-bottom{flex-wrap:wrap}}
+.tech-category-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}#overview-tech .detail-panel{padding:14px;border:0;box-shadow:none}@media(max-width:700px){.tech-category-tabs{gap:2px}}
+
+.hand-comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.hand-column h3{text-align:center;margin:0 0 5px;color:#fff}.hand-code{text-align:center;color:#bbb;margin-bottom:8px}.hand-row{margin-bottom:8px}.hand-row-label{color:#ddd;margin-bottom:5px}.hand-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.hand-map .heat{height:42px;}.hand-quality{display:flex;justify-content:space-between;color:#bbb;margin-top:9px}.hand-legend{border-top:1px solid #353535;margin-top:22px;padding-top:20px}.hand-legend p{color:#ddd}.hand-map .hand-note{margin:8px 0 0;}.hand-map .serve-sub{margin-top:8px}#overview-tech .hand-comparison{gap:10px}#overview-tech .hand-cells{gap:3px}@media(max-width:700px){.hand-comparison{gap:10px}.hand-cells{gap:3px}.hand-map .heat{height:36px}}
+
+.shell{display:block}.app-tabs-wrap{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.app-tabs{display:flex;gap:10px;max-width:1320px;margin:0 auto;padding:0 32px;overflow-x:auto}.app-tabs button{flex:0 0 auto;border:0;border-bottom:3px solid transparent;background:transparent;padding:17px 24px 14px;color:var(--muted);font-weight:700;white-space:nowrap}.app-tabs button[aria-selected="true"]{color:var(--green);border-bottom-color:var(--green);background:#f3f8f3}.app-tabs button:hover{background:#f3f6f0}.app-tabs button:focus-visible{outline-offset:-4px}.page:focus-visible{outline:2px solid var(--green);outline-offset:-4px}@media(max-width:700px){.app-tabs{padding:0 12px;gap:2px}.app-tabs button{padding:14px 12px 11px;}}
+.hand-comparison.hand-single{grid-template-columns:minmax(0,1fr)}.summary-serve{margin-top:20px}
+
+/* Match technique maps to the surrounding light UI. */
+.serve-map{background:#fff;border-color:var(--line);color:var(--ink)}
+.serve-map h2,.hand-column h3{color:var(--ink)}
+.serve-map .serve-sub,.serve-map .serve-legend span,.serve-table th,.hand-code,.hand-quality,.serve-bottom{color:var(--muted)}
+.serve-map .serve-count{background:#edf2ec;color:var(--muted)}
+.serve-section+.serve-section,.hand-legend{border-color:var(--line)}
+.serve-section h3,.serve-table tbody th,.hand-row-label,.hand-legend p{color:var(--ink)}
+.serve-map .heat[data-level="0"]{background:#edf1ec;color:var(--muted)}
+.serve-reset{border-color:#cbd8ce;background:#fff;color:var(--muted)}
+.serve-reset:hover{background:#f3f6f0}
+.serve-map .heat:hover{filter:brightness(.97);box-shadow:inset 0 0 0 2px #183c36}
+.hand-legend .serve-legend span{min-width:0;overflow-wrap:anywhere;line-height:1.5}
+
+.condition-columns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 14px}.condition-columns span{line-height:1.5;text-align:center;color:var(--muted);overflow-wrap:anywhere}@media(max-width:700px){.condition-columns{gap:3px}}
+
+/* Align row labels in their own column, alongside the five condition cells. */
+.hand-column{--row-label-width:58px;--row-label-gap:10px}
+.hand-row{display:grid;grid-template-columns:var(--row-label-width) minmax(0,1fr);gap:var(--row-label-gap);align-items:center}
+.hand-row-label{margin:0;white-space:nowrap}
+.condition-columns{margin-left:calc(var(--row-label-width) + var(--row-label-gap))}
+#overview-tech .hand-column{--row-label-width:40px;--row-label-gap:5px}
+@media(max-width:700px){.hand-column{--row-label-width:44px;--row-label-gap:7px}#overview-tech .hand-column{--row-label-width:34px;--row-label-gap:4px}}
+.serve-heading{text-align:center;margin:0 0 18px;color:var(--ink)}@media(max-width:700px){}
+.hand-comparison{grid-template-columns:minmax(0,1fr);gap:24px}#overview-tech .hand-comparison{gap:24px}.hand-column+.hand-column{border-top:1px solid var(--line);padding-top:22px}
+
+.radar-with-legend{display:flex;flex-direction:column;align-items:center;gap:12px}
+.radar-with-legend .chart-wrap,.radar-with-legend .map-chart{flex:none;width:100%;min-width:0;margin:8px 0 0}
+.radar-with-legend .legend{flex:none;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:6px 22px;max-width:100%;white-space:nowrap}
+@media(max-width:700px){.radar-with-legend{gap:6px}.radar-with-legend .legend span:before{width:12px;margin-right:4px}}
+
+.practice-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}.pattern-sidebar{padding:16px}#pattern-list{display:grid;gap:8px;margin:14px 0}.pattern-choice{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;line-height:1.6;overflow-wrap:anywhere}.pattern-choice[aria-pressed="true"]{background:#edf5ee;border-color:#7ca58e;color:#18553e;font-weight:700}.pattern-detail{padding:22px}.pattern-detail h2{line-height:1.5;margin:18px 0 12px;overflow-wrap:anywhere}.pattern-text{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f1;border-radius:12px;padding:18px;min-height:140px;line-height:1.8;margin-top:7px}.pattern-advice{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.practice-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px}.pattern-detail .secondary,.pattern-sidebar .secondary{padding:5px 13px;border-radius:30px}#pattern-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}dialog{width:min(620px,calc(100% - 32px));max-height:85vh;overflow-y:auto;border:1px solid var(--line);border-radius:18px;padding:26px;color:var(--ink);background:#fff;box-shadow:0 24px 90px #183c3633}dialog::backdrop{background:#183c3666}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}@media(max-width:700px){.practice-layout{grid-template-columns:1fr}.pattern-detail{padding:18px}#pattern-list{grid-template-columns:minmax(0,1fr)}.practice-bottom{align-items:flex-start}dialog{padding:20px}}
+
+
+.practice-summary-table{width:100%;border-collapse:collapse;table-layout:fixed;}.practice-summary-table th{text-align:left;color:var(--muted);font-weight:600;padding:10px 6px;border-bottom:1px solid var(--line)}#overview-coach,
+#overview-patterns .practice-summary-table {
+  margin-top: var(--content-gap);
+}
+.practice-summary-table caption {
+  text-align: left;
+  padding: 6px 10px;
+  border-inline-start: 4px solid var(--green);
+  background: #e8f3ec;
+  color: var(--ink);
+  font-size: var(--text-subheading);
+  font-weight: 700;
+  line-height: 1.5;
+}.practice-summary-table td{padding:14px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.practice-summary-table tr:last-child td{border-bottom:0}.summary-title-button{border:0;background:transparent;padding:0;text-align:left;color:var(--ink);font-weight:650;line-height:1.7;overflow-wrap:anywhere}.summary-title-button:hover{color:var(--green);text-decoration:underline}.summary-advice{color:var(--muted);white-space:pre-wrap}.practice-summary-table .pattern-tag{display:inline-block;padding:4px 6px}@media(max-width:700px){.practice-summary-table td{padding:12px 3px}.practice-summary-table .pattern-tag{padding:3px}}
+
+.profile-card{margin-bottom:22px}.profile-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin:16px 0 0}.profile-field{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}.profile-field dt{color:var(--muted)}.profile-field dd{margin:0;font-weight:550;white-space:pre-wrap;overflow-wrap:anywhere}.profile-status{color:var(--green)}.profile-primary{margin:14px 0 0;padding:14px 16px;background:#eef5ef;border:1px solid #d3e4d7;border-radius:12px}.profile-primary .profile-field{border-top:0;padding:0;align-items:baseline}.profile-primary dd{font-size:var(--text-section);font-weight:700}.profile-toggle{display:block;margin:10px auto 0;padding:6px 12px;font-size:var(--text-caption)}#profile-details:not([hidden]){margin-top:12px}.profile-primary .profile-field dd{font-size:var(--text-subheading);font-weight:700}.profile-status:not(:empty){margin-top:12px}@media(max-width:700px){.profile-details{grid-template-columns:1fr}.profile-field{grid-template-columns:100px minmax(0,1fr);gap:12px}}
+.ability-description{display:inline-block;margin-left:12px;font-weight:400;color:var(--muted)}
+.editor .section-head{flex-wrap:wrap}#hand-switch{flex-shrink:0}#hand-switch button{white-space:nowrap}
+
+/* Keep cards and related controls aligned across pages. */
+:root {
+  --card-inset: 24px;
+  --section-gap: 20px;
+  --content-gap: 16px;
+}
+@media (max-width: 760px) {
+  :root { --card-inset: 18px; --section-gap: 16px; }
+}
+.overview-card, .editor, .chart-card, .detail-panel,
+.pattern-sidebar, .pattern-detail { padding: var(--card-inset); }
+.dashboard-grid, .layout, .practice-layout { gap: var(--section-gap); }
+.coach-card, .profile-card, .tabs { margin-bottom: var(--section-gap); }
+#overview-tech, #view-overview .radar-with-legend { margin-top: var(--content-gap); }
+#view-overview .radar-with-legend .map-chart { margin-top: 0; }
+.page-status:empty, .practice-bottom:has(.page-status:empty) { display: none; }
+
+/* Shared type scale: identical roles use identical sizes on every screen. */
+:root{--text-title:28px;--text-section:20px;--text-subheading:16px;--text-body:14px;--text-caption:12px;--text-small:11px;--text-score:24px}
+body{font-size:var(--text-body)}
+h1,.page-head h1{font-size:var(--text-title);font-weight:700;line-height:1.4;letter-spacing:.02em}
+h2,.overview-card h2,.overview-top h2,.pattern-detail h2,dialog h2,.serve-map h2,#overview-tech .serve-map h2{font-size:var(--text-section);font-weight:700;line-height:1.5}
+h3,.hand-column h3,.serve-heading,#overview-tech .hand-column h3,#overview-tech .serve-heading,.ability-name{font-size:var(--text-subheading);font-weight:700;line-height:1.5}
+.serve-section h3,.pattern-sidebar strong,.pattern-detail strong{font-size:var(--text-subheading);font-weight:700;line-height:1.5}
+.tabs button,.tech-category-tabs button,.app-tabs button,.switch button{font-size:var(--text-body);font-weight:700;line-height:1.5}
+.primary,.secondary,.link-button,.pattern-detail .secondary,.pattern-sidebar .secondary,.reset,.serve-reset{font-size:var(--text-body);line-height:1.5}
+.intro,.quote,.pattern-text,.profile-field dd,.form-field input,.form-field textarea,.form-field select,.step strong{font-size:var(--text-body);line-height:1.7}
+.form-field,.pattern-choice,.summary-title-button,.pattern-title{font-size:var(--text-body);line-height:1.6}
+.sub,.card-desc,.ability-description,.hint,.notice,.demo-note,.chart-note,.overview-footer,.profile-field dt,.profile-status,.page-status,.shared,.number,.foot,.serve-map .serve-sub,.serve-bottom,.hand-quality,.hand-code,.hand-legend p,.metric,.pattern-seq,.summary small,.summary .unit,.step small,.legend,.radar-with-legend .legend{font-size:var(--text-caption);line-height:1.6}
+.ability-description{font-weight:400}
+.eyebrow,.mini-kicker,.prototype,.pill,.nav-caption,.live,.scale,.condition-key,.serve-count,.serve-map .serve-count,.serve-map .hand-note{font-size:var(--text-small);line-height:1.5}
+.eyebrow,.mini-kicker{font-weight:700;letter-spacing:1.6px}
+.hand-row-label,#overview-tech .hand-row-label,.serve-table tbody th,#overview-tech .serve-table tbody th{font-size:var(--text-caption);line-height:1.5}
+.condition-columns span,#overview-tech .condition-columns span,.serve-table th,.tech-matrix thead th,.serve-legend span,.practice-summary-table th{font-size:var(--text-small);line-height:1.5}
+.tech-matrix,.practice-summary-table{font-size:var(--text-caption);line-height:1.6}
+.pattern-tag,.practice-summary-table .pattern-tag{font-size:var(--text-small);line-height:1.5}
+.heat,.serve-map .heat,.hand-map .heat,#overview-tech .hand-map .heat{font-size:var(--text-body);font-weight:600;line-height:1.4}
+.ratings button{font-size:var(--text-subheading);font-weight:700}
+.number b{font-size:var(--text-section)}.summary strong{font-size:var(--text-score)}
+.brand{font-size:24px}.mark{font-size:22px}
+@media(max-width:700px){:root{--text-title:24px;--text-section:18px;--text-subheading:15px} .app-tabs button{padding-left:10px;padding-right:10px}.tech-category-tabs button{padding-left:2px;padding-right:2px}}
+
+/* Brand header matched to the comparison page. */
+.app-nav{max-width:none;padding:18px 30px;display:flex;align-items:center;gap:14px}
+.app-nav .brand{font-size:24px;font-weight:850;letter-spacing:-1px}
+.app-nav .nav-caption{font-size:11px;line-height:1.5;color:var(--muted);border-left:1px solid var(--line);padding-left:16px}
+.app-nav .prototype{font-size:11px;line-height:1.5;margin-left:auto;border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--muted)}
+.app-nav .brand-icon{display:block;width:42px;height:42px;flex:0 0 42px;object-fit:contain}
+.app-nav .brand-lockup{display:flex;flex-direction:column;align-items:center;flex:none}
+.app-nav .brand-lockup .brand{line-height:1.15}
+.app-nav .brand-version{font-size:10px;line-height:1.4;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:2px}
+@media(max-width:760px){.app-nav .prototype{display:none}}
+@media(max-width:700px){.app-nav{padding:14px 18px}}
+
+#view-tech > .page-head,#view-practice > .page-head{margin-bottom:0}
+
+#view-basic .chart-card .summary{justify-content:flex-end;text-align:right}
+
+.tech-control .tech-expanded.expanded{flex:0 0 100%;min-width:0;margin:8px 0}
+#tech-quality-buttons{gap:6px;margin-top:10px}
+#tech-quality-buttons button{height:auto;min-height:48px;font-size:var(--text-small,13px);padding:8px 3px;overflow-wrap:anywhere}
+#tech-level-buttons,.serve-level-buttons,.ability .ratings{margin-top:12px}
+
+#view-tech #detail-tech{margin-top:var(--content-gap);margin-bottom:var(--content-gap)}
+
+#detail-tech .heat.is-selected{outline:3px solid var(--ink);outline-offset:2px;box-shadow:inset 0 0 0 2px #fff;position:relative;z-index:1}
+#detail-tech .heat.is-selected:focus-visible{outline:3px solid #e9a332;outline-offset:2px}
+
+#tech-level-buttons button[aria-pressed="true"]{color:#15231b;box-shadow:none}
+#tech-level-buttons button[data-value="1"][aria-pressed="true"]{background:#df4e52;border-color:#df4e52}
+#tech-level-buttons button[data-value="2"][aria-pressed="true"]{background:#ed9447;border-color:#ed9447}
+#tech-level-buttons button[data-value="3"][aria-pressed="true"]{background:#ebcb48;border-color:#ebcb48}
+#tech-level-buttons button[data-value="4"][aria-pressed="true"]{background:#95c966;border-color:#95c966}
+#tech-level-buttons button[data-value="5"][aria-pressed="true"]{background:#30a67c;border-color:#30a67c}
+
+.serve-rating{margin-top:18px}.serve-level-buttons button[aria-pressed="true"]{color:#15231b;box-shadow:none}
+.serve-level-buttons button[data-value="1"][aria-pressed="true"]{background:#df4e52;border-color:#df4e52}
+.serve-level-buttons button[data-value="2"][aria-pressed="true"]{background:#ed9447;border-color:#ed9447}
+.serve-level-buttons button[data-value="3"][aria-pressed="true"]{background:#ebcb48;border-color:#ebcb48}
+.serve-level-buttons button[data-value="4"][aria-pressed="true"]{background:#95c966;border-color:#95c966}
+.serve-level-buttons button[data-value="5"][aria-pressed="true"]{background:#30a67c;border-color:#30a67c}
+
+.secondary.edit-action{padding:5px 13px;border-radius:30px;white-space:nowrap}
+
+.serve-scroll{min-width:0;width:100%}
+.serve-table th:first-child,#overview-tech .serve-table th:first-child{width:20%}
+.serve-table th{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){.serve-table{border-spacing:3px 7px}.serve-table th{padding:0 1px}}
+
+#detail-tech > .serve-map{border:0;border-radius:0;padding:0;background:transparent;overflow:visible}
+#coach-summary { min-height: 220px; }
+.form-actions{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.form-actions #delete-pattern{grid-column:1;justify-self:start}
+.form-actions .primary{grid-column:2;grid-row:1}
+.form-actions button,.pattern-detail .form-actions .secondary{min-width:96px;padding:11px 20px;border-radius:9px;font-weight:700;line-height:1.5}
+.form-actions .primary{border:1px solid var(--green)}
+.secondary.danger{color:#b4453f;border-color:#e3c2bf}.secondary.danger:hover{background:#fbf1f0}
+
+
+/* Compact profile editor. */
+#profile-dialog h2{margin-bottom:16px}
+#profile-dialog .form-grid{gap:12px 16px}
+#profile-dialog .form-field{margin:0;gap:4px}
+#profile-dialog .form-field input,#profile-dialog .form-field textarea{padding:8px 10px}
+#profile-dialog .form-field textarea{min-height:0}
+#profile-dialog .form-field:has(#profile-stage),#profile-dialog .form-field:has(textarea){grid-column:1/-1}
+#profile-dialog .dialog-actions{margin-top:18px}
+@media(max-width:700px){#profile-dialog .form-grid{grid-template-columns:1fr 1fr}}
+
+/* Help */
+.app-nav .help-button{margin-left:auto;border:1px solid var(--line);border-radius:20px;background:#fff;padding:6px 14px;font-size:var(--text-caption);font-weight:700;color:var(--muted);white-space:nowrap}
+.app-nav .help-button:hover{background:#f3f6f0;color:var(--ink)}
+.app-nav .help-button[aria-current]{background:#e6f1e9;border-color:#b9d5c1;color:#0e755e}
+.help-body{padding:var(--card-inset) calc(var(--card-inset) + 8px);max-width:860px}
+.help-body h2{margin:32px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.help-body h2:first-child{margin-top:0}
+.help-body h3{margin:20px 0 6px;font-size:var(--text-subheading);color:var(--green)}
+.help-body p{margin:12px 0 4px}
+.help-body ul{margin:4px 0;padding-left:1.3em}
+.help-body li{margin:2px 0}
+.help-body li>ul{margin:2px 0}
+.help-body table{border-collapse:collapse;margin:10px 0;min-width:260px}
+.help-body th,.help-body td{border-bottom:1px solid var(--line);padding:6px 16px 6px 0;text-align:left}
+.help-body th{color:var(--muted);font-weight:600;font-size:var(--text-caption)}
+.help-body td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:700px){.help-body{padding:var(--card-inset)}}
+@media(max-width:420px){.app-nav .nav-caption{display:none}}
+</style>
+</head>
+<body>
+<header><nav class="app-nav" aria-label="ブランド"><svg class="brand-icon" aria-hidden="true" focusable="false" font-family="-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif" font-weight="430" data-d-component="svg" fill="currentColor" height="42" style="color:rgb(255, 255, 255)" viewBox="0 0 64 72" width="42" xmlns="http://www.w3.org/2000/svg"><path d="M27 46 H37 V63 Q37 67 32 67 Q27 67 27 63 Z" fill="#087D65"/><circle cx="32" cy="27" r="25" fill="#087D65"/><path d="M32 11 L48 23 L42 42 H22 L16 23 Z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="11" r="4.5" fill="#FFFFFF"/></svg><span class="brand-lockup"><span class="brand">TTSS</span><span class="brand-version">α 0.1</span></span><span class="nav-caption">卓球スキル標準<br>Table Tennis Skill Standard</span><button type="button" class="help-button" data-page="help" aria-controls="view-help">TTSSとは？</button></nav></header>
+<div class="shell"><div class="app-tabs-wrap"><div class="app-tabs" role="tablist" aria-label="評価画面"><button id="page-tab-overview" role="tab" aria-controls="view-overview" aria-selected="true" tabindex="0" data-page="overview">サマリ</button><button id="page-tab-basic" role="tab" aria-controls="view-basic" aria-selected="false" tabindex="-1" data-page="basic">基礎力</button><button id="page-tab-tech" role="tab" aria-controls="view-tech" aria-selected="false" tabindex="-1" data-page="tech">技術力</button><button id="page-tab-practice" role="tab" aria-controls="view-practice" aria-selected="false" tabindex="-1" data-page="practice">実戦力</button></div></div><div class="pages">
+<main id="view-overview" role="tabpanel" aria-labelledby="page-tab-overview" tabindex="0" class="page">
+<div class="page-head"><div><h1>サマリ</h1></div></div>
+<section class="card overview-card coach-card"><div class="overview-top"><div><h2>総評</h2></div><button id="edit-coach" class="secondary edit-action">✎ 編集</button></div><div class="quote" id="overview-coach"></div><p id="coach-status" class="profile-status" role="status"></p></section>
+<section class="card overview-card profile-card"><div class="overview-top"><h2>プロフィール</h2><button id="edit-profile" class="secondary edit-action">✎ 編集</button></div><dl id="profile-primary" class="profile-primary"></dl><dl id="profile-details" class="profile-details" hidden></dl><button type="button" id="toggle-profile" class="link-button profile-toggle" aria-expanded="false" aria-controls="profile-details"></button><p id="profile-status" class="profile-status" role="status"></p></section>
+<div class="dashboard-grid">
+<section class="card overview-card"><div class="overview-top"><div><h2>基礎力</h2></div><button class="secondary edit-action" data-page="basic">✎ 編集</button></div><div class="radar-with-legend"><div id="overview-radar" class="map-chart"></div><div class="legend"><span>● フォアハンド</span><span>○ バックハンド</span></div></div></section>
+<section class="card overview-card"><div class="overview-top"><div><h2>技術力</h2></div><button class="secondary edit-action" data-page="tech">✎ 編集</button></div><div id="overview-tech"></div></section>
+<section class="card overview-card wide"><div class="overview-top"><div><h2>実戦力</h2></div><button class="secondary edit-action" data-page="practice">✎ 編集</button></div><div id="overview-patterns"></div></section>
+</div>
+</main>
+<main id="view-basic" role="tabpanel" aria-labelledby="page-tab-basic" tabindex="0" class="page" hidden>
+<h1>基礎力</h1>
+
+<div class="layout"><section>
+<div class="tabs" role="tablist" aria-label="基礎力のカテゴリ"><button id="tab-touch" role="tab" aria-controls="panel" aria-selected="true" data-category="touch">コントロール</button><button id="tab-speed" role="tab" aria-controls="panel" aria-selected="false" tabindex="-1" data-category="speed">スピード</button><button id="tab-power" role="tab" aria-controls="panel" aria-selected="false" tabindex="-1" data-category="power">パワー</button></div>
+<div class="card editor" id="panel" role="tabpanel" aria-labelledby="tab-touch"><div class="section-head"><div><h2 id="category-title">コントロールを編集</h2></div><div class="switch" id="hand-switch" role="group" aria-label="評価する打球側"><button data-hand="FH" aria-pressed="true">フォアハンド</button><button data-hand="BH" aria-pressed="false">バックハンド</button></div><span class="shared" id="shared" hidden>フォア・バック共通</span></div><div id="abilities"></div></div>
+
+</section>
+<aside class="card chart-card" aria-label="評価結果"><div class="section-head"><div><h2>基礎力プレビュー</h2></div></div><div class="radar-with-legend"><div class="chart-wrap"><svg id="radar" viewBox="-40 -45 500 470" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">基礎力レーダーチャート</title><desc id="chart-description"></desc><g id="chart-content"></g></svg></div><div class="legend"><span>● フォアハンド</span><span>○ バックハンド</span></div></div><div class="summary"><div><small>評価済みの項目</small><strong id="count">0 <span class="unit">/ 13</span></strong></div></div><div class="progress" role="progressbar" aria-label="評価の入力進捗" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0"><div id="progress-fill"></div></div></aside></div>
+
+</main>
+
+<main id="view-tech" role="tabpanel" aria-labelledby="page-tab-tech" tabindex="0" class="page" hidden><div class="page-head"><div><h1>技術力</h1></div><span class="pill">評価項目・初期値は検討用</span></div><div id="tech-picker"></div><section class="card detail-panel"><h2 id="tech-edit-title">選択した項目を評価</h2><div class="form-field" id="tech-step-label"><span>１　技別/条件を選択</span></div><div id="detail-tech"></div><div class="tech-control"><label class="form-field" id="tech-item-field"><span id="tech-item-label">技術</span><select id="tech-item"></select></label><div class="form-field tech-expanded" id="tech-quality-field"><span id="tech-quality-label">質</span><select id="tech-quality"></select><div id="tech-quality-buttons" class="ratings" role="group" aria-labelledby="tech-quality-label"></div></div><div class="form-field tech-expanded"><span id="tech-level-label">発動条件</span><select id="tech-level"><option value="0">空白（未習得・未評価・対象外）</option><option value="1">LV1</option><option value="2">LV2</option><option value="3">LV3</option><option value="4">LV4</option><option value="5">LV5</option></select><div id="tech-level-buttons" class="ratings" role="group" aria-labelledby="tech-level-label"></div><div id="tech-level-scale" class="scale"><span></span><span>→良</span></div></div><button id="save-tech" class="primary" style="margin-bottom:16px">評価を反映</button></div><div id="tech-status" class="page-status" role="status"></div></section></main>
+<main id="view-practice" role="tabpanel" aria-labelledby="page-tab-practice" tabindex="0" class="page" hidden><div class="page-head"><div><h1>実戦力</h1></div><span id="practice-count" class="sub"></span></div><div class="tabs" id="pattern-tabs" role="group" aria-label="戦術の局面"><button data-pattern="0" aria-pressed="true">1・3・5球目</button><button data-pattern="1" aria-pressed="false">2・4・6球目</button><button data-pattern="2" aria-pressed="false">ラリー</button></div><div class="practice-layout"><aside class="card pattern-sidebar"><div class="overview-top"><strong>戦術一覧</strong><button id="add-pattern" class="secondary edit-action">＋ 追加</button></div><div id="pattern-list"></div></aside><section class="card pattern-detail">
+<strong>戦術詳細</strong>
+<p id="pattern-empty" hidden>「＋ 追加」から戦術を登録できます。</p>
+<form id="pattern-detail-form">
+<label class="form-field">戦術名<input name="name" maxlength="100" required></label>
+<label class="form-field">内容<textarea name="content" rows="9" maxlength="6000" required></textarea></label>
+<label class="form-field">課題<textarea name="advice" rows="4" maxlength="3000"></textarea></label>
+<div class="form-actions"><button type="button" id="delete-pattern" class="secondary danger">削除</button><button type="submit" class="primary">保存</button></div>
+</form></section></div><div class="practice-bottom"><span id="practice-status" class="page-status" role="status"></span></div></main>
+<main id="view-help" class="page" tabindex="0" aria-labelledby="help-title" hidden><div class="page-head"><h1 id="help-title">TTSSとは？</h1></div><article class="card help-body"><h2>1. 概要</h2>
+<ul>
+<li>Table Tennis Skill Standard：卓球スキル標準<ul>
+<li>卓球の能力を評価する項目を体系化したもの<ul>
+<li>パワプロの能力評価のようなもの</li>
+<li>試合結果だけでは測れない能力を可視化する</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>用途<ul>
+<li>コーチと選手の共通言語<ul>
+<li>目標/現在地の認識合わせ</li>
+<li>練習の優先順位づけ</li>
+</ul>
+</li>
+<li>成長の可視化<ul>
+<li>過去と現在と比較</li>
+<li>モチベーションの維持</li>
+</ul>
+</li>
+<li>自己評価と他者評価のギャップ<ul>
+<li>強みと弱みのきづき</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>構成<ul>
+<li>基礎力：プレーを支える土台の能力</li>
+<li>技術力：基礎力を元に、技術として使う能力</li>
+<li>実戦力：技術力を元に、得点につなげる能力</li>
+<li>総評：コーチからの総合コメント</li>
+</ul>
+</li>
+</ul>
+<h2>2. 評価の基本ルール</h2>
+<h3>レベル</h3>
+<ul>
+<li>評価基準：主戦場での相対評価</li>
+<li>評価方法：出場者100人中、上から何番目かを想像する</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>レベル</th>
+<th>主戦場での位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LV5</td>
+<td>上位20%以内</td>
+</tr>
+<tr>
+<td>LV4</td>
+<td>上位20〜40%</td>
+</tr>
+<tr>
+<td>LV3</td>
+<td>上位40〜60%（中央）</td>
+</tr>
+<tr>
+<td>LV2</td>
+<td>上位60〜80%</td>
+</tr>
+<tr>
+<td>LV1</td>
+<td>下位20%</td>
+</tr>
+<tr>
+<td>空欄</td>
+<td>未習得／未評価／対象外</td>
+</tr>
+</tbody>
+</table>
+<h2>3. 基礎力</h2>
+<h3>コントロール：意図的に生み出せる変化の幅（フォア・バック別）</h3>
+<ul>
+<li>球質：回転・スピードの変化</li>
+<li>時間：使える打点の幅。早い打点で打てるほど幅が広い</li>
+<li>空間：コース・長短・高さの変化</li>
+</ul>
+<h3>スピード：状況に素早く対応する力（フォア・バック共通）</h3>
+<ul>
+<li>予測（読み）：打たれる前に読む</li>
+<li>判断（反射）：来た球への対応を瞬時に決める</li>
+<li>移動（身体）：打点に体を運ぶ</li>
+</ul>
+<h3>パワー：力の生成と利用（フォア・バック別）</h3>
+<ul>
+<li>発力：自分で威力を生み出す</li>
+<li>借力：相手の球威を利用して返す</li>
+</ul>
+<h2>4. 技術力</h2>
+<h3>フォアハンド・バックハンド</h3>
+<p><strong>技</strong></p>
+<ul>
+<li>攻める：自分から得点を狙う（ドライブ、スマッシュ等）</li>
+<li>受ける：相手の攻撃を受け止める（ブロック、カウンター等）</li>
+<li>しのぐ：崩された状態から返す（ロビング、中・後陣での粘り等）</li>
+<li>台上：台上で処理する（ツッツキ、ストップ、フリック、チキータ等）</li>
+</ul>
+<p><strong>発動条件（難易度）</strong></p>
+<ul>
+<li>ワンコース（易しい）：1コース・技は1種類</li>
+<li>ツーコース（やや易しい）：2コース・技は1種類</li>
+<li>システム（標準的）：固定コースで複数の技をつなげる</li>
+<li>ランダム（やや難しい）：ランダムコースで複数の技をつなげる</li>
+<li>試合形式（難しい）：流れの中でタイミングを判断して技を発動する</li>
+</ul>
+<p><strong>評価方法</strong></p>
+<ul>
+<li>技と発動条件の組み合わせ毎にレベルを評価する<ul>
+<li>発動条件の難易度が上がれば、通常はレベルが下がる</li>
+</ul>
+</li>
+</ul>
+<h3>サーブ</h3>
+<p><strong>サーブ技</strong></p>
+<ul>
+<li>縦回転系：上回転／ナックル／下回転</li>
+<li>順横系：横上／横／横下</li>
+<li>逆横系：逆横上／逆横／逆横下</li>
+</ul>
+<p><strong>評価項目</strong></p>
+<ul>
+<li>高さ：低く出せるか</li>
+<li>長短制御：長さを狙って出せるか</li>
+<li>回転量：回転の強さ</li>
+<li>わかりにくさ：回転を読まれにくいか</li>
+<li>コース精度：狙ったコースに出せるか</li>
+</ul>
+<p><strong>評価方法</strong></p>
+<ul>
+<li>サーブ技と評価項目の組み合わせ毎にレベルを評価する</li>
+</ul>
+<h2>5. 実戦力</h2>
+<ul>
+<li>
+<p>得点パターン（戦術）を局面別に整理して、課題を記録する</p>
+</li>
+<li>
+<p>局面</p>
+<ul>
+<li>1・3・5球目：自分のサーブから</li>
+<li>2・4・6球目：相手のサーブから</li>
+<li>ラリー：6球目以降</li>
+</ul>
+</li>
+<li>
+<p>戦術</p>
+<ul>
+<li>タイトル：戦術の名称</li>
+<li>内容：戦術の詳細</li>
+<li>課題：うまくいかない原因と次の一手</li>
+</ul>
+</li>
+</ul>
+<h2>6. 総評</h2>
+<ul>
+<li>コーチからの総合コメント<ul>
+<li>強み</li>
+<li>最優先の課題</li>
+<li>重点練習メニュー</li>
+</ul>
+</li>
+</ul>
+<h2>7. 用語集</h2>
+<ul>
+<li>主戦場：選手が主に出場する/目指す大会。選手が決める。これが評価の基準となる。</li>
+<li>発動条件：技を使う練習・試合の条件。易しい順に5段階</li>
+<li>発力：自分で球威を生み出す力</li>
+<li>借力：相手の球威を利用して返す力</li>
+<li>しのぐ：崩された状態/自分から強打が難しい状態でも、相手に強打されないように返すこと</li>
+</ul></article></main>
+<dialog id="profile-dialog" aria-labelledby="profile-dialog-title"><form id="profile-form"><h2 id="profile-dialog-title">プロフィールを編集</h2><div class="form-grid"><label class="form-field">主戦場<input id="profile-stage" maxlength="100"></label><label class="form-field">年代<input id="profile-age" maxlength="100"></label><label class="form-field">卓球歴<input id="profile-experience" maxlength="100"></label><label class="form-field">戦型<input id="profile-type" maxlength="100"></label><label class="form-field">プレースタイル<input id="profile-style" maxlength="100"></label><label class="form-field">主な戦績<textarea id="profile-record" maxlength="1000" rows="2"></textarea></label><label class="form-field">目指す選手像<textarea id="profile-goal" maxlength="1000" rows="2"></textarea></label></div><div class="dialog-actions"><button type="button" id="cancel-profile" class="secondary">キャンセル</button><button type="submit" class="primary">保存</button></div></form></dialog>
+<dialog id="pattern-dialog" aria-labelledby="pattern-dialog-title"><form id="pattern-form"><h2 id="pattern-dialog-title">戦術を追加</h2><label class="form-field">戦術名<input id="pattern-name" maxlength="100" required></label><label class="form-field">内容<textarea id="pattern-content-input" rows="9" maxlength="6000" required></textarea></label><label class="form-field">課題<textarea id="pattern-advice-input" rows="4" maxlength="3000"></textarea></label><div class="dialog-actions"><button type="button" id="cancel-pattern" class="secondary">キャンセル</button><button type="submit" class="primary">保存</button></div></form></dialog>
+<dialog id="coach-dialog" aria-labelledby="coach-dialog-title"><form id="coach-form"><h2 id="coach-dialog-title">総評を編集</h2><label class="form-field">総評<textarea id="coach-summary" maxlength="2000" rows="8"></textarea></label><div class="dialog-actions"><button type="button" id="cancel-coach" class="secondary">キャンセル</button><button type="submit" class="primary">保存</button></div></form></dialog>
+</div></div>
+
+<script>
+'use strict';
+const groups={touch:{title:'コントロール',description:'意図的に生み出せる変化の幅',items:['球質','時間','空間']},speed:{title:'スピード',description:'状況に素早く対応する能力',items:['予測','判断','移動']},power:{title:'パワー',description:'力の生成と利用',items:['発力','借力']}};
+const axes=['予測','判断','移動','発力','借力','球質','時間','空間'];
+const key='ttss-basic-assessment-v1';let category='touch',hand='FH';
+let values={FH:[4,4,3,4,3],BH:[3,4,3,2,4],speed:[3,2,3]};
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&['FH','BH','speed'].every(k=>Array.isArray(saved[k])&&saved[k].length===(k==='speed'?3:5)&&saved[k].every(v=>v===null||Number.isInteger(v)&&v>=1&&v<=5)))values=saved;}catch(e){}
+function selected(){return category==='speed'?values.speed:category==='touch'?values[hand].slice(0,3):values[hand].slice(3,5);}
+function save(){try{localStorage.setItem(key,JSON.stringify(values));}catch(e){}}
+function renderEditor(){const group=groups[category];document.querySelectorAll('[data-category]').forEach(b=>{const active=b.dataset.category===category;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;});document.querySelector('#panel').setAttribute('aria-labelledby','tab-'+category);document.querySelector('#category-title').textContent=group.title+'を編集';document.querySelector('#hand-switch').hidden=category==='speed';document.querySelector('#shared').hidden=category!=='speed';document.querySelectorAll('[data-hand]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hand===hand));document.querySelector('#abilities').innerHTML=group.items.map((name,i)=>`<div class="ability"><div class="ability-top"><span class="ability-name" id="ability-${i}">${name}</span></div><div class="ratings" role="group" aria-labelledby="ability-${i}">${[1,2,3,4,5].map(n=>`<button data-item="${i}" data-score="${n}" aria-label="${name}を${n}で評価" aria-pressed="${selected()[i]===n}">${n}</button>`).join('')}</div><div class="scale"><span></span><span>→良</span></div></div>`).join('');renderChart();}
+const point=(i,v)=>{const angle=-Math.PI/2+(i+.5)*Math.PI/4;return [210+130*v/5*Math.cos(angle),188+130*v/5*Math.sin(angle)];};
+const points=arr=>arr.map((v,i)=>point(i,v).join(',')).join(' ');
+function chartValues(side){return [values.speed[0],values.speed[1],values.speed[2],values[side][3],values[side][4],values[side][0],values[side][1],values[side][2]];}
+const categoryColors={touch:'#137b78',speed:'#386fc4',power:'#ba741f'};
+const axisGroup=label=>Object.keys(groups).find(key=>groups[key].items.includes(label));
+function outerBands(){
+  // Each band covers the half-axis boundaries, with a small gap between groups.
+  const segments=[{group:'speed',start:-.5,end:2.5,center:1},{group:'power',start:2.5,end:4.5,center:3.5},{group:'touch',start:4.5,end:7.5,center:6}];
+  const polar=(index,radius)=>point(index,radius/26);
+  return segments.map(({group,start,end,center})=>{
+    const from=polar(start+.045,181),to=polar(end-.045,181),label=polar(center,212);
+    const color=categoryColors[group];
+    return `<g aria-hidden="true"><path d="M ${from.join(' ')} A 181 181 0 0 1 ${to.join(' ')}" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round" opacity=".75"/><text x="${label[0]}" y="${label[1]}" text-anchor="middle" dominant-baseline="middle" fill="${color}" font-size="13" font-weight="700">${groups[group].title}</text></g>`;
+  }).join('');
+}
+function renderChart(){let svg=outerBands();for(let n=1;n<=5;n++)svg+=`<polygon points="${points(Array(8).fill(n))}" fill="${n===5?'#f7faf6':'none'}" stroke="#dce6dd"/>`;/* Draw grid again above the outer fill. */for(let n=1;n<5;n++)svg+=`<polygon points="${points(Array(8).fill(n))}" fill="none" stroke="#dce6dd"/>`;axes.forEach((label,i)=>{const p=point(i,5),l=point(i,6.15);svg+=`<line x1="210" y1="188" x2="${p[0]}" y2="${p[1]}" stroke="#dce6dd"/><text x="${l[0]}" y="${l[1]+5}" text-anchor="middle" fill="${categoryColors[axisGroup(label)]}" font-size="14" font-weight="${groups[category].items.includes(label)?'700':'400'}">${label}</text>`;});[1,2,3,4,5].forEach(n=>svg+=`<text x="${point(0,n)[0]+7}" y="${point(0,n)[1]+4}" font-size="10" fill="#82928b">${n}</text>`);['BH','FH'].forEach(side=>{const a=chartValues(side),color='#344b5a';svg+=`<polygon points="${points(a.map(v=>v??0))}" fill="${color}" fill-opacity=".09" stroke="${color}" stroke-width="2" ${side==='BH'?'stroke-dasharray="5 4"':''}/>`;a.forEach((v,i)=>{if(v!==null){const p=point(i,v);svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="${side==='FH'?3.5:5}" fill="${side==='FH'?color:'#fff'}" stroke="${color}" stroke-width="2"><title>${side==='FH'?'フォアハンド':'バックハンド'} ${axes[i]}：${v}</title></circle>`;}});});document.querySelector('#chart-content').innerHTML=svg;document.querySelector('#chart-description').textContent='外周帯：コントロールは球質・時間・空間、スピードは予測・判断・移動、パワーは借力・発力。フォアハンドは実線と塗りつぶし丸、バックハンドは破線と白抜き丸。'+['FH','BH'].map(s=>(s==='FH'?'フォアハンド':'バックハンド')+' '+chartValues(s).map((v,i)=>axes[i]+':'+(v??'未評価')).join('、')).join('。');const count=Object.values(values).flat().filter(v=>v!==null).length;document.querySelector('#count').innerHTML=count+' <span class="unit">/ 13</span>';document.querySelector('#progress-fill').style.width=(count/13*100)+'%';document.querySelector('.progress').setAttribute('aria-valuenow',count);}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){category=b.dataset.category;renderEditor();}});
+document.querySelector('.tabs').addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('[data-category]')];let i=tabs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight')i=(i+1)%3;else if(e.key==='ArrowLeft')i=(i+2)%3;else if(e.key==='Home')i=0;else if(e.key==='End')i=2;else return;e.preventDefault();tabs[i].click();tabs[i].focus();});
+document.querySelector('#hand-switch').addEventListener('click',e=>{const b=e.target.closest('[data-hand]');if(b){hand=b.dataset.hand;renderEditor();}});
+document.querySelector('#abilities').addEventListener('click',e=>{const b=e.target.closest('[data-score]');if(!b)return;const index=Number(b.dataset.item),score=Number(b.dataset.score);const target=category==='speed'?values.speed:values[hand],slot=category==='speed'?index:index+(category==='power'?3:0);target[slot]=target[slot]===score?null:score;save();renderEditor();document.querySelector(`[data-item="${index}"][data-score="${score}"]`).focus();});
+renderEditor();
+
+// Whole-app views reuse the foundation editor and its existing storage format.
+const appKey='ttss-whole-ui-v1';
+const techNames=['上回転','ナックル','下回転','横上','横','横下','逆横上','逆横','逆横下'];
+const serveCriteria=['高さ','長短制御','回転量','わかりにくさ','コース精度'];
+const serveKey='ttss-serve-map-v1';
+let serveValues=[[3,4,4,2,4],[0,0,0,0,0],[4,5,5,3,4],[3,4,4,3,3],[2,3,4,2,3],[4,4,5,3,4],[0,0,0,0,0],[0,0,0,0,0],[2,2,3,1,2]];
+try{const saved=JSON.parse(localStorage.getItem(serveKey));if(Array.isArray(saved)&&saved.length===9&&saved.every(row=>Array.isArray(row)&&row.length===5&&row.every(v=>Number.isInteger(v)&&v>=0&&v<=5)))serveValues=saved;}catch(e){}
+function saveServe(){try{localStorage.setItem(serveKey,JSON.stringify(serveValues));document.getElementById('tech-status').textContent='';}catch(e){document.getElementById('tech-status').textContent='画面に反映しました。ブラウザへの保存は利用できません。';}}
+
+const phaseNames=['1・3・5球目','2・4・6球目','ラリー'];
+let appData={coach:{summary:"フォアの攻撃は、コースが決まった練習なら市オープンでも上位の質。ただ、ランダムになると判断が遅れて振り切れず、試合では持ち味が半分も出ていない。勝ち上がるには「どこに来ても打てるフォア」を作るのが最優先。"}};
+try{const a=JSON.parse(localStorage.getItem(appKey));if(a&&a.coach&&typeof a.coach.summary==='string')appData=a;}catch(e){}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='view-'+name);document.querySelectorAll('.app-tabs [data-page]').forEach((b,i)=>{const active=b.dataset.page===name;b.setAttribute('aria-selected',active);b.tabIndex=active||(name==='help'&&i===0)?0:-1;});document.querySelector('.help-button').toggleAttribute('aria-current',name==='help');if(name==='overview')renderOverview();document.title='TTSS | '+({overview:'サマリ',basic:'基礎力',tech:'技術力',practice:'実戦力',help:'TTSSとは？'}[name]);window.scrollTo(0,0);}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelector('.app-tabs').addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('.app-tabs [role="tab"]')];let i=tabs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();showPage(tabs[i].dataset.page);tabs[i].focus();});
+const serveSelections=[{item:0,quality:0},{item:3,quality:0},{item:6,quality:0}];
+function serveMatrix(showHeading=true){return `<div class="serve-map">${showHeading?'<h3 class="serve-heading">サーブ</h3>':''}${['縦回転系','順横系','逆横系'].map((group,g)=>`<section class="serve-section"><h3>${group}</h3><div class="serve-scroll"><table class="serve-table"><thead><tr><th scope="col">回転</th>${serveCriteria.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${[0,1,2].map(offset=>{const i=g*3+offset;return `<tr><th scope="row">${techNames[i]}</th>${serveValues[i].map((v,j)=>`<td><button class="heat" data-tech-hand="serve" data-tech="${i}" data-quality="${j}" data-level="${v}" aria-label="${techNames[i]}・${serveCriteria[j]}：${v?'LV'+v:'空白（未習得・未評価・対象外）'}、編集">${v||''}</button></td>`).join('')}</tr>`;}).join('')}</tbody></table></div>${showHeading?'':`<div class="form-field serve-rating"><span id="serve-level-label-${g}">レベル</span><div class="ratings serve-level-buttons" role="group" aria-labelledby="serve-level-label-${g}">${[1,2,3,4,5].map(n=>`<button type="button" data-serve-group="${g}" data-value="${n}" aria-pressed="${serveValues[serveSelections[g].item][serveSelections[g].quality]===n}">${n}</button>`).join('')}</div><div class="scale"><span></span><span>→良</span></div></div>`}</section>`).join('')}</div>`;}
+
+let techCategory='FH';
+const handNames=['攻める','受ける','しのぐ','台上'];
+const conditionLabels=['ワンコース固定','ツーコース固定','システム練習','ランダム','ゲーム練習'];
+const handTechKey='ttss-hand-quality-by-condition-v3';
+let handTech={FH:[[5,5,4,2,2],[4,4,3,2,2],[3,2,2,1,0],[4,4,3,3,2]],BH:[[4,4,3,2,2],[5,4,4,3,3],[3,3,2,2,1],[4,4,3,3,2]]};
+try{const saved=JSON.parse(localStorage.getItem(handTechKey));if(saved&&['FH','BH'].every(side=>Array.isArray(saved[side])&&saved[side].length===4&&saved[side].every(row=>Array.isArray(row)&&row.length===5&&row.every(v=>Number.isInteger(v)&&v>=0&&v<=5))))handTech=saved;}catch(e){}
+function currentTech(){return techCategory==='serve'?serveValues:handTech[techCategory];}
+function handMatrix(sides=[techCategory]){return `<section class="serve-map hand-map"><div class="hand-comparison ${sides.length===1?'hand-single':''}">${sides.map(side=>`<section class="hand-column" aria-label="${side==='BH'?'バックハンド':'フォアハンド'}">${sides.length===1?'':`<h3>${side==='BH'?'バックハンド':'フォアハンド'}</h3>`}<div class="condition-columns" aria-label="左から順に発動条件">${conditionLabels.map(label=>`<span>${label}</span>`).join('')}</div>${handNames.map((name,i)=>`<div class="hand-row"><div class="hand-row-label">${name}</div><div class="hand-cells" role="group" aria-label="${side==='FH'?'フォアハンド':'バックハンド'} ${name}">${handTech[side][i].map((v,j)=>`<button class="heat" data-tech="${i}" data-quality="${j}" data-tech-hand="${side}" data-level="${v}" aria-label="${side==='FH'?'フォアハンド':'バックハンド'} ${name} ${conditionLabels[j]}での質${v?'LV'+v:'空白（未習得・未評価・対象外）'}を編集">${v||''}</button>`).join('')}</div></div>`).join('')}<div class="scale"><span></span><span>→難</span></div></section>`).join('')}</div></section>`;}
+
+function techCategoryPicker(){return `<div class="tabs tech-category-tabs" role="group" aria-label="技術力のカテゴリ">${[['FH','フォアハンド'],['BH','バックハンド'],['serve','サーブ']].map(([key,label])=>`<button data-tech-category="${key}" aria-pressed="${techCategory===key}">${label}</button>`).join('')}</div>`;}
+function matrix(){return techCategory==='serve'?serveMatrix(false):handMatrix();}
+function renderTech(){document.getElementById('overview-tech').innerHTML=handMatrix(['FH','BH'])+'<div class="summary-serve">'+serveMatrix()+'</div>';document.getElementById('tech-picker').innerHTML=techCategoryPicker();document.getElementById('detail-tech').innerHTML=matrix();updateTechSelection();}
+function fillTechOptions(){const isServe=techCategory==='serve';document.getElementById('tech-step-label').hidden=isServe;document.getElementById('tech-edit-title').textContent=(isServe?'サーブ':techCategory==='FH'?'フォアハンド':'バックハンド')+'の評価を編集';techItem.replaceChildren();techQuality.replaceChildren();(isServe?techNames:handNames).forEach((name,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=name;techItem.append(opt);});(isServe?serveCriteria:conditionLabels).forEach((name,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=name;techQuality.append(opt);});techItem.value='0';techQuality.value='0';document.getElementById('tech-item-label').textContent=isServe?'回転の種類':'技術';document.getElementById('tech-quality-label').textContent=isServe?'評価項目':'発動条件';document.getElementById('tech-level-label').textContent=isServe?'レベル':'２　その条件下でのレベルを選択';syncTech();}
+
+function renderOverview(){const source=document.getElementById('radar').cloneNode(true);source.removeAttribute('id');source.setAttribute('aria-label','基礎力：フォアハンドとバックハンドの比較。詳細は基礎力画面で確認できます。');source.removeAttribute('aria-labelledby');source.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));document.getElementById('overview-radar').replaceChildren(source);renderTech();renderPracticeSummary();renderCoach();}
+const techItem=document.getElementById('tech-item'),techQuality=document.getElementById('tech-quality'),techLevel=document.getElementById('tech-level');
+function updateTechSelection(){
+ const item=document.getElementById('tech-item').value,quality=document.getElementById('tech-quality').value;
+ document.querySelectorAll('#detail-tech [data-tech]').forEach(cell=>{
+  const target=techCategory==='serve'?serveSelections[Math.floor(Number(cell.dataset.tech)/3)]:{item,quality};
+  const selected=cell.dataset.techHand===techCategory&&cell.dataset.tech===String(target.item)&&cell.dataset.quality===String(target.quality);
+  cell.classList.toggle('is-selected',selected);
+  cell.setAttribute('aria-pressed',String(selected));
+ });
+}
+function syncTech(){if(techCategory==='serve'){serveSelections[Math.floor(Number(techItem.value)/3)]={item:Number(techItem.value),quality:Number(techQuality.value)};document.querySelectorAll('[data-serve-group]').forEach(b=>{const cell=serveSelections[Number(b.dataset.serveGroup)];b.setAttribute('aria-pressed',String(serveValues[cell.item][cell.quality]===Number(b.dataset.value)));});}techLevel.value=currentTech()[Number(techItem.value)][Number(techQuality.value)];renderTechInputs();updateTechSelection();}
+function renderTechInputs(){
+ const expanded=techCategory!=='serve';
+ document.querySelector('.tech-control').hidden=!expanded;
+ document.getElementById('tech-level-scale').hidden=!expanded;
+ document.getElementById('tech-item-field').hidden=expanded;
+ document.getElementById('tech-quality-field').hidden=expanded;
+ techQuality.hidden=expanded;techLevel.hidden=expanded;
+ document.getElementById('save-tech').hidden=expanded;
+ for(const [kind,select] of [['quality',techQuality],['level',techLevel]]){
+  const box=document.getElementById('tech-'+kind+'-buttons');box.hidden=!expanded;
+  box.parentElement.classList.toggle('expanded',expanded);
+  if(!expanded)continue;
+  const options=kind==='quality'?conditionLabels.map((label,i)=>[i,label]):[1,2,3,4,5].map(n=>[n,String(n)]);
+  box.innerHTML=options.map(([value,label])=>`<button type="button" data-tech-input="${kind}" data-value="${value}" aria-pressed="${Number(select.value)===value}">${label}</button>`).join('');
+ }
+}
+document.getElementById('detail-tech').addEventListener('click',e=>{
+ const button=e.target.closest('[data-serve-group]');if(!button)return;
+ const group=Number(button.dataset.serveGroup),cell=serveSelections[group],level=Number(button.dataset.value);
+ techItem.value=String(cell.item);techQuality.value=String(cell.quality);
+ serveValues[cell.item][cell.quality]=serveValues[cell.item][cell.quality]===level?0:level;
+ renderTech();syncTech();saveServe();
+ document.querySelector(`[data-serve-group="${group}"][data-value="${level}"]`).focus();
+});
+document.querySelector('.tech-control').addEventListener('click',e=>{
+ const button=e.target.closest('[data-tech-input]');if(!button)return;
+ if(button.dataset.techInput==='quality'){techQuality.value=button.dataset.value;syncTech();}
+ else{techLevel.value=techLevel.value===button.dataset.value?'0':button.dataset.value;document.getElementById('save-tech').click();renderTechInputs();}
+ document.querySelector(`[data-tech-input="${button.dataset.techInput}"][data-value="${button.dataset.value}"]`).focus();
+});
+techItem.addEventListener('change',syncTech);techQuality.addEventListener('change',syncTech);
+['overview-tech','detail-tech','tech-picker'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const categoryButton=e.target.closest('[data-tech-category]');if(categoryButton){techCategory=categoryButton.dataset.techCategory;renderTech();fillTechOptions();document.getElementById('tech-status').textContent='';document.getElementById(id).querySelector(`[data-tech-category="${techCategory}"]`).focus();return;}const b=e.target.closest('[data-tech]');if(!b)return;if(b.dataset.techHand){techCategory=b.dataset.techHand;fillTechOptions();renderTech();}techItem.value=b.dataset.tech;techQuality.value=b.dataset.quality;syncTech();document.getElementById('tech-status').textContent='';showPage('tech');if(techCategory==='serve')document.querySelector(`[data-serve-group="${Math.floor(Number(techItem.value)/3)}"]`).focus();else document.querySelector('#tech-level-buttons button').focus();}));
+document.getElementById('save-tech').addEventListener('click',()=>{currentTech()[Number(techItem.value)][Number(techQuality.value)]=Number(techLevel.value);renderTech();if(techCategory==='serve'){saveServe();}else{try{localStorage.setItem(handTechKey,JSON.stringify(handTech));document.getElementById('tech-status').textContent='';}catch(e){document.getElementById('tech-status').textContent='画面に反映しました。ブラウザへの保存は利用できません。';}}});
+const practiceKey='ttss-practice-library-v2';
+const practiceTemplates=[
+{phase:0,name:'下回転サーブから3球目攻撃',content:'1 バック前に短い下回転サーブ\n2a 長いツッツキ\n3a フォアドライブ\n4a ブロック\n5a コースを変えて攻撃\n\n2b ストップ\n3b フリック',advice:'サーブ後の戻りが遅く、3球目の準備が間に合わない。まずは戻りを改善しよう。'},
+{phase:0,name:'横上サーブから5球目攻撃',content:'1 横上回転サーブ\n2 レシーブ\n3 コースを狙って攻撃\n4 ブロック\n5 空いたコースへ攻撃',advice:'横上サーブが浮きやすく、2球目から先に攻められてしまう。まずはサーブを低く抑えよう。'},
+{phase:0,name:'ロングサーブからカウンター',content:'1 バック側へロングサーブ\n2 相手のドライブ\n3 カウンター',advice:'深いドライブが来ると詰まって、カウンターが合わない。打たれる前に半歩下がる判断を早くしよう。'},
+{phase:1,name:'ストップから4球目攻撃',content:'1 相手の短いサーブ\n2 ストップ\n3 相手のツッツキ\n4 ドライブで先手を取る',advice:'ストップが長くなり、相手に先に払われている。打球点を早くして、2バウンドする長さに止めよう。'},
+{phase:1,name:'深いツッツキから6球目展開',content:'2 深いツッツキ\n4 ブロックでつなぐ\n6 コースを変えて攻撃',advice:'4球目のブロックが甘く、6球目まで主導権を握れない。ブロックで相手の空いたコースを突こう。'},
+{phase:2,name:'バックラリーからコース変更',content:'バック対バックでラリー\n相手の位置を確認\nフォア側へコースを変更',advice:'コースを変えるタイミングが毎回同じで読まれている。相手の戻りを見てから変えよう。'}];
+let practicePatterns=practiceTemplates.map((p,i)=>({...p,id:'initial-'+i}));
+try{const saved=JSON.parse(localStorage.getItem(practiceKey));if(Array.isArray(saved)&&saved.every(p=>p&&typeof p.id==='string'&&Number.isInteger(p.phase)&&p.phase>=0&&p.phase<=2&&['name','content','advice'].every(k=>typeof p[k]==='string'))&&new Set(saved.map(p=>p.id)).size===saved.length)practicePatterns=saved;}catch(e){}
+let selectedPhase=0,selectedId=practicePatterns.find(p=>p.phase===0)?.id??null;
+function selectedPractice(){return practicePatterns.find(p=>p.id===selectedId&&p.phase===selectedPhase);}
+function persistPractice(){try{localStorage.setItem(practiceKey,JSON.stringify(practicePatterns));document.getElementById('practice-status').textContent='このブラウザに保存しました。';}catch(e){document.getElementById('practice-status').textContent='画面に反映しました。ブラウザへの保存は利用できません。';}}
+function renderPattern(){const rows=practicePatterns.filter(p=>p.phase===selectedPhase);if(!rows.some(p=>p.id===selectedId))selectedId=rows[0]?.id??null;document.querySelectorAll('[data-pattern]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.pattern)===selectedPhase));document.getElementById('practice-count').textContent=practicePatterns.length+' 件';const list=document.getElementById('pattern-list');list.replaceChildren();rows.forEach(p=>{const b=document.createElement('button');b.className='pattern-choice';b.textContent=p.name;b.setAttribute('aria-pressed',p.id===selectedId);b.addEventListener('click',()=>{selectedId=p.id;renderPattern();document.querySelectorAll('#pattern-list button').forEach(el=>{if(el.getAttribute('aria-pressed')==='true')el.focus();});});list.append(b);});const pattern = selectedPractice();
+  const form = document.getElementById('pattern-detail-form');
+  form.hidden = !pattern;
+  document.getElementById('pattern-empty').hidden = Boolean(pattern);
+  if (pattern) {
+    for (const field of ['name', 'content', 'advice']) form.elements[field].value = pattern[field] ?? '';
+  }
+}
+document.getElementById('pattern-detail-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const pattern = selectedPractice();
+  if (!pattern) return;
+  const fields = event.currentTarget.elements;
+  for (const key of ['name', 'content']) {
+    if (!fields[key].value.trim()) { fields[key].value = ''; fields[key].reportValidity(); return; }
+  }
+  for (const key of ['name', 'content', 'advice']) pattern[key] = fields[key].value.trim();
+  persistPractice();
+  renderPattern();
+  renderPracticeSummary();
+});
+document.getElementById('delete-pattern').addEventListener('click', () => {
+  const pattern = selectedPractice();
+  if (!pattern) return;
+  if (!confirm(`「${pattern.name}」を削除しますか？この操作は元に戻せません。`)) return;
+  practicePatterns = practicePatterns.filter(p => p.id !== pattern.id);
+  selectedId = null;
+  persistPractice();
+  const status = document.getElementById('practice-status');
+  if (status.textContent === 'このブラウザに保存しました。') status.textContent = '戦術を削除しました。';
+  renderPattern();
+  renderPracticeSummary();
+  (document.querySelector('#pattern-list button[aria-pressed="true"]') || document.getElementById('add-pattern')).focus();
+});
+function renderPracticeSummary() {
+  const list = document.getElementById('overview-patterns');
+  list.replaceChildren();
+  phaseNames.forEach((label, phase) => {
+    const patterns = practicePatterns.filter(pattern => pattern.phase === phase);
+    if (!patterns.length) return;
+    const table = document.createElement('table');
+    table.className = 'practice-summary-table';
+    table.createCaption().textContent = label;
+    const body = table.createTBody();
+    for (const pattern of patterns) {
+      const row = body.insertRow();
+      const title = document.createElement('button');
+      title.className = 'summary-title-button';
+      title.textContent = pattern.name;
+      title.addEventListener('click', () => {
+        selectedPhase = phase;
+        selectedId = pattern.id;
+        renderPattern();
+        showPage('practice');
+      });
+      const cell = row.insertCell();
+      cell.append(title);
+      const adviceText = pattern.advice.trim();
+      if (adviceText) {
+        const advice = document.createElement('p');
+        advice.className = 'summary-advice';
+        advice.textContent = adviceText;
+        cell.append(advice);
+      }
+    }
+    list.append(table);
+  });
+}
+
+const patternDialog=document.getElementById('pattern-dialog');
+function openPatternEditor(){document.getElementById('pattern-dialog-title').textContent=phaseNames[selectedPhase]+'の戦術を追加';for(const id of ['pattern-name','pattern-content-input','pattern-advice-input'])document.getElementById(id).value='';patternDialog.showModal();document.getElementById('pattern-name').focus();}
+document.getElementById('pattern-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-pattern]');if(!b)return;selectedPhase=Number(b.dataset.pattern);document.getElementById('practice-status').textContent='';renderPattern();});
+document.getElementById('add-pattern').addEventListener('click',()=>openPatternEditor());document.getElementById('cancel-pattern').addEventListener('click',()=>patternDialog.close());
+document.getElementById('pattern-form').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('pattern-name').value.trim(),content=document.getElementById('pattern-content-input').value.trim();if(!name||!content)return;const p={id:crypto.randomUUID(),phase:selectedPhase,name,content,advice:document.getElementById('pattern-advice-input').value.trim()};practicePatterns.push(p);selectedId=p.id;patternDialog.close();persistPractice();renderPattern();renderPracticeSummary();});
+const coachDialog=document.getElementById('coach-dialog');
+function renderCoach(){document.getElementById('overview-coach').textContent=appData.coach.summary.trim()||'未入力';}
+document.getElementById('edit-coach').addEventListener('click',()=>{document.getElementById('coach-summary').value=appData.coach.summary;coachDialog.showModal();document.getElementById('coach-summary').focus();});
+document.getElementById('cancel-coach').addEventListener('click',()=>coachDialog.close());
+document.getElementById('coach-form').addEventListener('submit',e=>{e.preventDefault();appData.coach.summary=document.getElementById('coach-summary').value.trim();renderCoach();coachDialog.close();try{localStorage.setItem(appKey,JSON.stringify(appData));document.getElementById('coach-status').textContent='総評を保存しました。';}catch(e){document.getElementById('coach-status').textContent='画面に反映しました。ブラウザへの保存は利用できません。';}});
+
+const profileFields=[["stage", "主戦場", "市オープン大会"], ["age", "年代", "30代"], ["experience", "卓球歴", "10年"], ["type", "戦型", "右シェーク裏裏"], ["style", "プレースタイル", "前陣速攻型"], ["record", "主な戦績", "市内オープン準優勝"], ["goal", "目指す選手像", "前陣で主導権を握る攻撃型"]];
+const profileKey='ttss-player-profile-v1';
+let profile=Object.fromEntries(profileFields.map(([key,label,value])=>[key,value]));
+try{const saved=JSON.parse(localStorage.getItem(profileKey));if(saved&&profileFields.every(([key])=>typeof saved[key]==='string'))profile=saved;}catch(e){}
+let profileOpen=false;
+function renderProfile(){const primary=document.getElementById('profile-primary'),list=document.getElementById('profile-details'),toggle=document.getElementById('toggle-profile');primary.replaceChildren();list.replaceChildren();list.hidden=!profileOpen;toggle.setAttribute('aria-expanded',String(profileOpen));toggle.textContent=profileOpen?'閉じる ▴':'すべての項目を表示 ▾';profileFields.forEach(([key,label],index)=>{const target=index===0?primary:list;const group=document.createElement('div');group.className='profile-field';const dt=document.createElement('dt');dt.textContent=label;const dd=document.createElement('dd');dd.textContent=profile[key]||'未入力';group.append(dt,dd);target.append(group);});}
+document.getElementById('toggle-profile').addEventListener('click',()=>{profileOpen=!profileOpen;renderProfile();});
+const profileDialog=document.getElementById('profile-dialog');
+document.getElementById('edit-profile').addEventListener('click',()=>{profileFields.forEach(([key])=>document.getElementById('profile-'+key).value=profile[key]);profileDialog.showModal();document.getElementById('profile-stage').focus();});
+document.getElementById('cancel-profile').addEventListener('click',()=>profileDialog.close());
+document.getElementById('profile-form').addEventListener('submit',e=>{e.preventDefault();const next=Object.fromEntries(profileFields.map(([key])=>[key,document.getElementById('profile-'+key).value.trim()]));profile=next;renderProfile();profileDialog.close();try{localStorage.setItem(profileKey,JSON.stringify(profile));document.getElementById('profile-status').textContent='プロフィールを保存しました。';}catch(e){document.getElementById('profile-status').textContent='画面に反映しました。ブラウザへの保存は利用できません。';}});
+renderProfile();
+
+renderOverview();renderPattern();fillTechOptions();
+</script>
+</body></html>
